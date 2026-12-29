@@ -3,7 +3,7 @@ import { LOGO_TEXT, type OverlayPlacement } from '../domain/types';
 
 /**
  * 笑い男風ロゴの自作描画（公式画像は使わない）。
- * 帽子＋ヘッドホン＋目と口＋周囲を回転するテキストを Canvas に描く。
+ * キャップ＋笑い目と口＋周囲を回転するテキストを Canvas に描く。
  * placement は鏡像表示に合わせた画面座標（左上と一辺）で受け取る。
  */
 export function drawLaughingManLogo(
@@ -27,54 +27,48 @@ export function drawLaughingManLogo(
   ctx.strokeStyle = '#1a1a1a';
   ctx.stroke();
 
-  // 帽子（青いキャップとつば）
+  // キャップ（野球帽風: 高さのあるドーム＋前に出るつば）
+  const capBaseY = centerY - radius * 0.28;
+  // ドーム（上半分の楕円で、顔の上部を覆う）
   ctx.beginPath();
-  ctx.arc(centerX, centerY - radius * 0.34, radius * 0.62, Math.PI, 0);
+  ctx.ellipse(centerX, capBaseY, radius * 0.56, radius * 0.52, 0, Math.PI, Math.PI * 2);
+  ctx.closePath();
   ctx.fillStyle = '#2b50c8';
   ctx.fill();
+  ctx.lineWidth = size * 0.012;
+  ctx.strokeStyle = '#1a1a1a';
+  ctx.stroke();
+  // つば（ドームより横に張り出し、中央が手前に膨らむ下半分の楕円）
   ctx.beginPath();
-  ctx.ellipse(centerX, centerY - radius * 0.34, radius * 0.78, radius * 0.13, 0, 0, Math.PI * 2);
+  ctx.ellipse(centerX, capBaseY, radius * 0.74, radius * 0.17, 0, 0, Math.PI);
+  ctx.closePath();
+  ctx.fillStyle = '#1e3a96';
+  ctx.fill();
+  ctx.stroke();
+  // ドーム頂点のボタン
+  ctx.beginPath();
+  ctx.arc(centerX, capBaseY - radius * 0.52, radius * 0.05, 0, Math.PI * 2);
   ctx.fillStyle = '#1e3a96';
   ctx.fill();
 
-  // ヘッドホン（両耳のイヤーパッドとバンド）
-  ctx.beginPath();
-  ctx.arc(centerX, centerY, radius * 0.8, Math.PI * 1.05, Math.PI * 1.95);
-  ctx.lineWidth = size * 0.045;
-  ctx.strokeStyle = '#2b50c8';
-  ctx.stroke();
-  for (const side of [-1, 1]) {
-    ctx.beginPath();
-    ctx.ellipse(
-      centerX + side * radius * 0.74,
-      centerY + radius * 0.08,
-      radius * 0.14,
-      radius * 0.24,
-      0,
-      0,
-      Math.PI * 2,
-    );
-    ctx.fillStyle = '#2b50c8';
-    ctx.fill();
-  }
-
-  // 目（点）と口（笑い）
-  ctx.fillStyle = '#1a1a1a';
+  // 笑い目（^^ の形の上向きの弧）と口（笑い）
+  ctx.lineWidth = size * 0.022;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#1a1a1a';
   for (const side of [-1, 1]) {
     ctx.beginPath();
     ctx.arc(
       centerX + side * radius * 0.28,
-      centerY + radius * 0.02,
-      radius * 0.055,
-      0,
-      Math.PI * 2,
+      centerY + radius * 0.08,
+      radius * 0.11,
+      Math.PI * 1.1,
+      Math.PI * 1.9,
     );
-    ctx.fill();
+    ctx.stroke();
   }
   ctx.beginPath();
   ctx.arc(centerX, centerY + radius * 0.16, radius * 0.34, Math.PI * 0.15, Math.PI * 0.85);
   ctx.lineWidth = size * 0.02;
-  ctx.strokeStyle = '#1a1a1a';
   ctx.stroke();
 
   // 周囲を回転するテキスト

@@ -37,8 +37,8 @@ export function normalizeDetections(detections: RawDetection[]): FaceBox[] {
 
 /**
  * 顔矩形からロゴ／GIFの配置を求める。
- * 帽子と回転テキストまで含めて顔を覆うため、一辺は顔の長辺の2.2倍とし、
- * 中心は顔中心より少し上（帽子分）に置く。
+ * キャップと回転テキストまで含めて顔を覆うため、一辺は顔の長辺の2.2倍とし、
+ * 中心は顔中心より少し上（キャップ分）に置く。
  */
 export function computeOverlayPlacement(face: FaceBox): OverlayPlacement {
   const size = Math.max(face.width, face.height) * 2.2;
