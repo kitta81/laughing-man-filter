@@ -96,13 +96,22 @@ describe('drawLaughingManLogo', () => {
     // ドーム: 上半分の楕円（π〜2π）
     expect(dome[5]).toBe(Math.PI);
     expect(dome[6]).toBe(Math.PI * 2);
-    // 鍔: 顔の半径72より横に長く（88）、平たく横へ張り出す下半分（0〜π）の楕円
-    expect(brim[2]).toBe(88);
+    // 鍔: 顔の半径72・回転テキストの円92より横に長く（96）、全周（0〜2π）の楕円。
+    // 下半分だけの平たい楕円は先端が尖って薄くなり、回転テキストに埋もれて張り出て見えなかった
+    expect(brim[0]).toBe(110);
+    expect(brim[1]).toBe(88);
+    expect(brim[2]).toBe(96);
+    expect(brim[3]).toBeCloseTo(14);
+    expect(brim[4]).toBe(0);
+    expect(brim[5]).toBe(0);
+    expect(brim[6]).toBe(Math.PI * 2);
     expect(brim[2]).toBeGreaterThan(72);
+    expect(brim[2]).toBeGreaterThan(92);
     expect(brim[2]).toBeGreaterThan(dome[2]);
     expect(brim[3]).toBeLessThan(brim[2] / 4);
-    expect(brim[5]).toBe(0);
-    expect(brim[6]).toBe(Math.PI);
+    // 顔の最大半幅72の位置でも厚み（縦方向の幅）が十分ある
+    const thicknessAtFaceEdge = 2 * brim[3] * Math.sqrt(1 - (72 / brim[2]) ** 2);
+    expect(thicknessAtFaceEdge).toBeGreaterThan(15);
   });
 
   it('口は大きく開いた笑い口として塗りつぶして描く', () => {
