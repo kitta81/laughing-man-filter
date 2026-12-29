@@ -90,8 +90,8 @@ describe('useLaughingManFilter', () => {
     expect(result.current.status).toBe('running');
     stepFrame(1000);
     expect(result.current.faceCount).toBe(2);
-    // 2顔分のロゴ（1顔あたり顔・キャップのボタン・笑い目2つ・口の円弧5つ）が描かれている
-    expect(ctx.arc.mock.calls.length).toBeGreaterThanOrEqual(10);
+    // 2顔分のロゴ（1顔あたり顔・帽子のボタン・笑い目2つの円弧4つ。口は楕円）が描かれている
+    expect(ctx.arc.mock.calls.length).toBeGreaterThanOrEqual(8);
     stepFrame(1016);
     expect(detector.detect).toHaveBeenCalledTimes(2);
   });
