@@ -16,7 +16,7 @@
 - `src/domain/logic.ts`: 純粋関数（検出結果の正規化、配置計算、鏡像％変換、回転角度、円周テキスト配置、GIF検証、エラー文言、対応判定）。カメラ実機なしでテストできる範囲をここに寄せる
 - `src/lib/faceDetector.ts`: 顔検出器の差し替え可能なインターフェース（`FaceDetectorAdapter`）と MediaPipe 実装。ライブラリ固有の型はこのファイルの外に出さない
 - `src/hooks/useLaughingManFilter.ts`: カメラ開始／停止、検出ループ（requestAnimationFrame）、ロゴ描画とGIF img 要素の同期。検出器と getUserMedia は差し替え可能にしてテストする
-- `src/components/laughingManLogo.ts`: 笑い男風ロゴの Canvas 自作描画（野球帽風キャップのドームと前つば＋笑い目と口＋回転テキスト。ヘッドホンは描かない）
+- `src/components/laughingManLogo.ts`: 笑い男風ロゴの Canvas 自作描画（帽子のドームと横に長く張り出す鍔＋笑い目（^^）と大きく開いた笑い口＋回転テキスト。白地＋紺色ライン。ヘッドホンは描かない）
 - テストは対象モジュールの隣に同居させる
 
 ## 3. 顔検出ライブラリの選定

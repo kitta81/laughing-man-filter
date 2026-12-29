@@ -2,7 +2,7 @@
 
 ![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkitta81%2Flaughing-man-filter%2Fmetrics%2Fmetrics%2Fbadge.json)
 
-カメラをONにすると、検出した全ての顔に笑い男風ロゴ（野球帽風キャップ＋笑い目と口＋周囲を回転するテキスト）を重ねて表示する日常ツール。攻殻機動隊S.A.C.の笑い男イメージだが、公式画像は使わずCanvasで自作描画する。アップロードしたGIF（アニメーションGIF含む）を代わりに重ねることもできる。バックエンドはない。
+カメラをONにすると、検出した全ての顔に笑い男風ロゴ（横に長く張り出す鍔の帽子＋笑い目（^^）と大きく開いた笑い口＋周囲を回転するテキスト（白地＋紺色ライン））を重ねて表示する日常ツール。攻殻機動隊S.A.C.の笑い男イメージだが、公式画像は使わずCanvasで自作描画する。アップロードしたGIF（アニメーションGIF含む）を代わりに重ねることもできる。バックエンドはない。
 
 公開先: https://kitta81.github.io/laughing-man-filter/
 
