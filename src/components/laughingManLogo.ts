@@ -43,9 +43,11 @@ export function drawLaughingManLogo(
   ctx.lineWidth = size * 0.012;
   ctx.strokeStyle = NAVY;
   ctx.stroke();
-  // 鍔（顔の半径0.72より横に長い0.88まで張り出す、平たい下半分の楕円）
+  // 鍔（顔の半径0.72・回転テキストの円0.92より横に長い0.96まで張り出す全周の楕円。
+  // 下半分だけの平たい楕円は先端が尖って薄くなり、回転テキストに埋もれて張り出て見えなかった。
+  // 中心をドーム底より0.04上げ、下端の位置は従来とほぼ同じに保つ）
   ctx.beginPath();
-  ctx.ellipse(centerX, capBaseY, radius * 0.88, radius * 0.12, 0, 0, Math.PI);
+  ctx.ellipse(centerX, capBaseY - radius * 0.04, radius * 0.96, radius * 0.14, 0, 0, Math.PI * 2);
   ctx.closePath();
   ctx.fillStyle = WHITE;
   ctx.fill();

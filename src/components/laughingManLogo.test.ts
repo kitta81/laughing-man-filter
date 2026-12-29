@@ -98,7 +98,13 @@ describe('drawLaughingManLogo', () => {
     expect(dome[6]).toBe(Math.PI * 2);
     // 鍔: 顔の半径72・回転テキストの円92より横に長く（96）、全周（0〜2π）の楕円。
     // 下半分だけの平たい楕円は先端が尖って薄くなり、回転テキストに埋もれて張り出て見えなかった
-    expect(brim).toEqual([110, 88, 96, 14, 0, 0, Math.PI * 2]);
+    expect(brim[0]).toBe(110);
+    expect(brim[1]).toBe(88);
+    expect(brim[2]).toBe(96);
+    expect(brim[3]).toBeCloseTo(14);
+    expect(brim[4]).toBe(0);
+    expect(brim[5]).toBe(0);
+    expect(brim[6]).toBe(Math.PI * 2);
     expect(brim[2]).toBeGreaterThan(72);
     expect(brim[2]).toBeGreaterThan(92);
     expect(brim[2]).toBeGreaterThan(dome[2]);
