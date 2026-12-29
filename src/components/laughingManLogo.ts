@@ -50,6 +50,7 @@ export function drawLaughingManLogo(
   ctx.arc(centerX, capBaseY - radius * 0.52, radius * 0.05, 0, Math.PI * 2);
   ctx.fillStyle = '#1e3a96';
   ctx.fill();
+  ctx.stroke();
 
   // 笑い目（^^ の形の上向きの弧）と口（笑い）
   ctx.lineWidth = size * 0.022;
